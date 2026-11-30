@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fitness & Calorie Mastery — Complete 5-Chapter Interactive eBook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --bg: #f1f5f9;
+    --paper: #ffffff;
+    --accent: #0f766e;
+    --accent-dark: #115e59;
+    --accent-soft: #f0fdfa;
+    --warm: #ea580c;
+    --warm-soft: #fff7ed;
+    --border: #e2e8f0;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 24px 14px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.65;
+  }
+
+  .top-toolbar {
+    max-width: 920px;
+    margin: 0 auto 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+  }
+
+  .toolbar-title { font-weight: 700; font-size: 0.95rem; }
+  .toolbar-sub { font-family: 'Noto Sans Malayalam', 'Manjari', sans-serif; font-size: 0.82rem; color: #cbd5e1; }
+
+  .btn-print {
+    background: linear-gradient(135deg, #14b8a6, #0f766e);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .page {
+    max-width: 920px;
+    margin: 0 auto 28px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 40px 44px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  }
+
+  .ml-exp {
+    font-family: 'Noto Sans Malayalam', 'Manjari', sans-serif;
+    color: #334155;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    margin-top: 6px;
+  }
+
+  .ml-exp.sm { font-size: 0.86rem; color: #475569; }
+  .ml-exp.light { color: rgba(255, 255, 255, 0.9); }
+
+  /* Cover */
+  .cover {
+    background: linear-gradient(145deg, #0f172a 0%, #115e59 62%, #0f766e 100%);
+    color: #fff;
+    border: none;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.7rem;
+    line-height: 1.15;
+    margin: 18px 0 10px;
+  }
+
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .chap-tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.95rem;
+    margin: 6px 0 4px;
+    color: var(--ink);
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    margin: 24px 0 4px;
+    color: var(--ink);
+  }
+
+  .callout {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin: 18px 0;
+  }
+
+  .callout.warm {
+    background: var(--warm-soft);
+    border-left-color: var(--warm);
+  }
+
+  .callout-title { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+
+  .cartoon-box {
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    margin: 20px 0;
+  }
+
+  .cartoon-caption {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+  }
+  .caption-en { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+
+  /* TOC */
+  .toc-list { display: grid; gap: 12px; margin-top: 18px; }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f8fafc;
+  }
+  .toc-num {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 6px 11px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .toc-en { font-weight: 700; font-size: 1.02rem; }
+  .toc-pill {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ccfbf1;
+    color: #0f766e;
+    white-space: nowrap;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; }
+
+  /* Clean English Calculator */
+  .calc-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 24px;
+    margin: 22px 0;
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .field label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+
+  .field input, .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 0.95rem;
+    background: #fff;
+    font-family: inherit;
+  }
+
+  .btn-calc {
+    margin-top: 18px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .btn-calc:hover { background: var(--accent-dark); }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .stat-box {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-label { font-size: 0.76rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+  .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--accent-dark); margin: 4px 0; }
+  .stat-sub { font-size: 0.8rem; color: var(--muted); }
+
+  .result-guide {
+    margin-top: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .checklist { padding-left: 20px; margin: 10px 0; }
+  .checklist li { margin-bottom: 8px; }
+
+  @media (max-width: 720px) {
+    .page { padding: 24px 18px; }
+    .cover h1 { font-size: 2rem; }
+    .cover-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .top-toolbar, .btn-calc, .btn-print { display: none !important; }
+    .page {
+      box-shadow: none;
+      border: none;
+      margin: 0;
+      max-width: 100%;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-toolbar">
+  <div>
+    <div class="toolbar-title">Fitness &amp; Calorie Mastery — Complete 5-Chapter eBook</div>
+    <div class="toolbar-sub">മുഴുവൻ 5 ചാപ്റ്ററുകളും, കാൽക്കുലേറ്ററും, മലയാളം വിശദീകരണവും ഉൾപ്പെട്ട പൂർണ്ണ പതിപ്പ്</div>
+  </div>
+  <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<!-- COVER PAGE -->
+<section class="page cover">
+  <span class="badge">Complete 5-Chapter Interactive Edition</span>
+  <div class="cover-grid">
+    <div>
+      <h1>Fitness &amp; Calorie Mastery</h1>
+      <div class="ml-exp light" style="font-size: 1.05rem; margin-bottom: 12px;">
+        കലോറി കണക്കുകൂട്ടൽ, പോഷകാഹാരം, വർക്കൗട്ട്, ശീലങ്ങൾ എന്നിവയ്ക്കുള്ള സമ്പൂർണ്ണ ഗൈഡ്
+      </div>
+      <p style="color: rgba(255,255,255,0.92); margin-top: 0;">
+        Master daily calories, scale targets across body weights, plan practical meals, train effectively, and break plateaus with a built-in interactive calculator.
+      </p>
+      <div class="ml-exp light">
+        ശരീരഭാരത്തിനനുസരിച്ചുള്ള കൃത്യമായ കലോറിയും പ്രോട്ടീനും കണക്കുകൂട്ടാനും, വീട്ടിലെ ഭക്ഷണക്രമവും വർക്കൗട്ടും ചിട്ടയായി മുന്നോട്ട് കൊണ്ടുപോകാനുമുള്ള പ്രായോഗിക വഴികാട്ടി.
+      </div>
+    </div>
+
+    <svg viewBox="0 0 320 240" width="100%" height="auto" role="img" aria-label="Coach illustration with calculator">
+      <rect x="0" y="0" width="320" height="240" rx="18" fill="rgba(255,255,255,0.08)" />
+      <rect x="132" y="20" width="168" height="58" rx="12" fill="#ffffff" />
+      <polygon points="154,78 168,78 148,94" fill="#ffffff" />
+      <text x="145" y="43" font-size="11.5" font-weight="800" fill="#0f172a">Find Your Exact</text>
+      <text x="145" y="60" font-size="11.5" font-weight="800" fill="#0f766e">Daily Calorie Target!</text>
+
+      <circle cx="82" cy="82" r="30" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
+      <path d="M53 74 Q82 44 111 74 Q103 60 82 60 Q61 60 53 74 Z" fill="#1e293b" />
+      <circle cx="72" cy="82" r="3.2" fill="#1e293b" />
+      <circle cx="92" cy="82" r="3.2" fill="#1e293b" />
+      <path d="M73 93 Q82 101 91 93" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round" />
+      <path d="M46 154 Q82 114 118 154 L124 218 L40 218 Z" fill="#14b8a6" stroke="#1e293b" stroke-width="3" />
+
+      <rect x="166" y="116" width="96" height="102" rx="12" fill="#f8fafc" stroke="#1e293b" stroke-width="3" />
+      <rect x="178" y="129" width="72" height="24" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+      <text x="242" y="146" text-anchor="end" font-size="12" font-weight="800" fill="#0f766e">TDEE</text>
+      <g fill="#0f172a">
+        <rect x="180" y="164" width="16" height="13" rx="3" />
+        <rect x="206" y="164" width="16" height="13" rx="3" />
+        <rect x="232" y="164" width="16" height="13" rx="3" />
+        <rect x="180" y="186" width="16" height="13" rx="3" />
+        <rect x="206" y="186" width="16" height="13" rx="3" />
+        <rect x="232" y="186" width="42" height="13" rx="3" fill="#ea580c" />
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section class="page">
+  <div class="chap-tag">Table of Contents</div>
+  <h2>Complete 5-Chapter Roadmap</h2>
+  <div class="ml-exp">ഈ പുസ്തകത്തിലെ അഞ്ച് പ്രധാന അധ്യായങ്ങൾ താഴെ കാണാം</div>
+
+  <div class="toc-list">
+    <div class="toc-item">
+      <div class="toc-num">CH 01</div>
+      <div>
+        <div class="toc-en">Mastering Calories, BMR &amp; TDEE + Live Interactive Calculator</div>
+        <div class="ml-exp sm">കലോറി ബാലൻസ്, BMR, TDEE, ലൈവ് കാൽക്കുലേറ്റർ, റിസൾട്ട് വിശദീകരണം, വെയ്റ്റ് ചാർട്ട്</div>
+      </div>
+      <span class="toc-pill">Chapter 1</span>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">CH 02</div>
+      <div>
+        <div class="toc-en">Practical Portion Control, Labels &amp; Everyday Indian/Kerala Meals</div>
+        <div class="ml-exp sm">കൈവെള്ള അളവുകൾ, ഫുഡ് ലേബലുകൾ, ഒളിഞ്ഞിരിക്കുന്ന കലോറി, കേരള ഭക്ഷണങ്ങളുടെ കലോറി</div>
+      </div>
+      <span class="toc-pill">Chapter 2</span>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">CH 03</div>
+      <div>
+        <div class="toc-en">Macros, Protein Power &amp; Meal Blueprints (1500–2600 kcal)</div>
+        <div class="ml-exp sm">പ്രോട്ടീൻ, കാർബ്സ്, ഫാറ്റ് കണക്കുകൾ, 1500 മുതൽ 2600 കലോറി വരെയുള്ള മീൽ പ്ലാനുകൾ</div>
+      </div>
+      <span class="toc-pill">Chapter 3</span>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">CH 04</div>
+      <div>
+        <div class="toc-en">Smart Training for Fat Loss &amp; Muscle Building (Home &amp; Gym)</div>
+        <div class="ml-exp sm">സ്ട്രെങ്ത് ട്രെയിനിംഗ്, കാർഡിയോ, ഹോം/ജിം വർക്കൗട്ട്, സ്റ്റെപ്പ് കൗണ്ട്, ഉറക്കം</div>
+      </div>
+      <span class="toc-pill">Chapter 4</span>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">CH 05</div>
+      <div>
+        <div class="toc-en">Breaking Plateaus, Social Events &amp; 30-Day Habit Kickstart</div>
+        <div class="ml-exp sm">വെയ്റ്റ് നിൽക്കുമ്പോൾ ചെയ്യേണ്ടത്, ആഘോഷങ്ങളും യാത്രകളും, 30 ദിവസത്തെ ആക്ഷൻ പ്ലാൻ</div>
+      </div>
+      <span class="toc-pill">Chapter 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 1 -->
+<section class="page">
+  <div class="chap-tag">Chapter 01 • The Foundation</div>
+  <h2>Mastering Calories, BMR &amp; TDEE</h2>
+  <p>
+    A calorie is a unit of energy. Eating more energy than you burn creates a <strong>Calorie Surplus</strong>; eating slightly less than you burn creates a <strong>Calorie Deficit</strong>; matching intake to expenditure keeps weight at <strong>Maintenance</strong>.
+  </p>
+  <div class="ml-exp">
+    ശരീരത്തിന് ലഭിക്കുന്ന ഊർജ്ജത്തിന്റെ അളവാണ് കലോറി. ശരീരം ചെലവഴിക്കുന്നതിനേക്കാൾ കൂടുതൽ കലോറി കഴിച്ചാൽ <strong>Calorie Surplus</strong> (ഭാരം കൂടാനുള്ള സാധ്യത); അല്പം കുറച്ച് കഴിച്ചാൽ <strong>Calorie Deficit</strong> (കൊഴുപ്പ്/ഭാരം കുറയാനുള്ള സാഹചര്യം); ചെലവഴിക്കുന്ന അളവിന് തുല്യമായി കഴിച്ചാൽ <strong>Maintenance</strong> (ഭാരം അതേ നിലയിൽ നിൽക്കും).
+  </div>
+
+  <!-- Clean English Cartoon Box -->
+  <div class="cartoon-box">
+    <svg viewBox="0 0 760 185" width="100%" height="auto" role="img" aria-label="Three energy states: Calorie Deficit, Maintenance, and Calorie Surplus">
+      <rect x="10" y="10" width="235" height="165" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2" />
+      <text x="127" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">CALORIE DEFICIT</text>
+      <circle cx="72" cy="96" r="22" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" />
+      <circle cx="65" cy="94" r="2.5" fill="#1e293b" />
+      <circle cx="79" cy="94" r="2.5" fill="#1e293b" />
+      <path d="M66 105 Q72 100 78 105" stroke="#1e293b" stroke-width="2" fill="none" />
+      <text x="155" y="88" font-size="11.5" font-weight="700" fill="#0f766e">Intake &lt; TDEE</text>
+      <text x="155" y="106" font-size="11" fill="#334155">-350 to -500 kcal/day</text>
+      <text x="127" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">"Steady fat loss pace"</text>
+
+      <rect x="262" y="10" width="235" height="165" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+      <text x="380" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">MAINTENANCE</text>
+      <circle cx="324" cy="96" r="22" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" />
+      <circle cx="317" cy="94" r="2.5" fill="#1e293b" />
+      <circle cx="331" cy="94" r="2.5" fill="#1e293b" />
+      <path d="M318 104 Q324 109 330 104" stroke="#1e293b" stroke-width="2" fill="none" />
+      <text x="407" y="88" font-size="11.5" font-weight="700" fill="#1e293b">Intake = TDEE</text>
+      <text x="407" y="106" font-size="11" fill="#334155">Weight stays stable</text>
+      <text x="380" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">"Balanced energy level"</text>
+
+      <rect x="515" y="10" width="235" height="165" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="2" />
+      <text x="632" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">CALORIE SURPLUS</text>
+      <circle cx="576" cy="96" r="22" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" />
+      <circle cx="569" cy="93" r="2.5" fill="#1e293b" />
+      <circle cx="583" cy="93" r="2.5" fill="#1e293b" />
+      <path d="M568 102 Q576 111 584 102" stroke="#1e293b" stroke-width="2" fill="none" />
+      <text x="659" y="88" font-size="11.5" font-weight="700" fill="#c2410c">Intake &gt; TDEE</text>
+      <text x="659" y="106" font-size="11" fill="#334155">+250 to +350 kcal/day</text>
+      <text x="632" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">"Fuel for muscle gain"</text>
+    </svg>
+    <div class="cartoon-caption">
+      <div class="caption-en">The Three Energy Balance States</div>
+      <div class="ml-exp sm">ശരീരഭാരത്തെ സ്വാധീനിക്കുന്ന മൂന്ന് പ്രധാന ഊർജ്ജ അവസ്ഥകൾ</div>
+    </div>
+  </div>
+
+  <h3>Step-by-Step BMR &amp; TDEE Math</h3>
+  <div class="callout">
+    <div class="callout-title">Step 1: BMR (Mifflin-St Jeor)</div>
+    <div><strong>Men:</strong> (10 x weight in kg) + (6.25 x height in cm) - (5 x age in years) + 5</div>
+    <div><strong>Women:</strong> (10 x weight in kg) + (6.25 x height in cm) - (5 x age in years) - 161</div>
+    <div><strong>Worked Example (70 kg, 170 cm, 25 yrs, Male):</strong> (10 x 70) + (6.25 x 170) - (5 x 25) + 5 = 700 + 1,062.5 - 125 + 5 = <strong>1,642.5 kcal/day</strong></div>
+    <div class="ml-exp sm">ശരീരം പൂർണ്ണ വിശ്രമത്തിൽ ആയിരിക്കുമ്പോൾ പോലും ജീവൻ നിലനിർത്താനും അവയവങ്ങളുടെ പ്രവർത്തനത്തിനും ആവശ്യമായ അടിസ്ഥാന കലോറിയാണ് BMR.</div>
+  </div>
+
+  <div class="callout warm">
+    <div class="callout-title">Step 2: Multiply BMR by Activity Factor to Get TDEE</div>
+    <div><strong>Sedentary (1.2):</strong> Desk work, little exercise &nbsp;|&nbsp; <strong>Lightly Active (1.375):</strong> 1–3 workouts/wk &nbsp;|&nbsp; <strong>Moderately Active (1.55):</strong> 3–5 workouts/wk &nbsp;|&nbsp; <strong>Very Active (1.725):</strong> Hard training 6–7 days/wk</div>
+    <div><strong>Continued Example (1.55):</strong> 1,642.5 x 1.55 = <strong>2,546 kcal/day</strong> (Maintenance TDEE)</div>
+    <div class="ml-exp sm">BMR-നോടൊപ്പം ദിവസേനയുള്ള നടപ്പ്, ജോലി, വർക്കൗട്ട് എന്നിവ ചേരുമ്പോൾ ഒരു ദിവസം ആകെ ചെലവഴിക്കുന്ന കലോറിയാണ് TDEE.</div>
+  </div>
+
+  <!-- CLEAN ENGLISH CALCULATOR -->
+  <div class="calc-card" id="calculator">
+    <div class="chap-tag">Interactive Calculator</div>
+    <h3 style="margin-top: 2px;">Personal Calorie &amp; Macro Calculator</h3>
+
+    <div class="calc-grid">
+      <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="age">Age (Years)</label>
+        <input type="number" id="age" value="24" min="14" max="90" />
+      </div>
+      <div class="field">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" value="70" min="35" max="220" step="0.5" />
+      </div>
+      <div class="field">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" value="172" min="120" max="230" />
+      </div>
+      <div class="field">
+        <label for="activity">Activity Level</label>
+        <select id="activity">
+          <option value="1.2">Sedentary (1.2)</option>
+          <option value="1.375">Lightly Active (1.375)</option>
+          <option value="1.55" selected>Moderately Active (1.55)</option>
+          <option value="1.725">Very Active (1.725)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="goal">Goal</label>
+        <select id="goal">
+          <option value="loss">Fat Loss (-450 kcal)</option>
+          <option value="maintain">Maintenance</option>
+          <option value="gain">Muscle Gain (+300 kcal)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-calc" type="button" onclick="calculateTargets()">Calculate My Targets</button>
+
+    <div class="results-grid">
+      <div class="stat-box">
+        <div class="stat-label">BMR</div>
+        <div class="stat-val" id="resBmr">1,675</div>
+        <div class="stat-sub">kcal / day</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Maintenance TDEE</div>
+        <div class="stat-val" id="resTdee">2,596</div>
+        <div class="stat-sub">kcal / day</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Goal Target</div>
+        <div class="stat-val" id="resTarget">2,146</div>
+        <div class="stat-sub">kcal / day</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Protein</div>
+        <div class="stat-val" id="resProtein">126g</div>
+        <div class="stat-sub">per day</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Carbs &amp; Fats</div>
+        <div class="stat-val" id="resMacros">237g / 60g</div>
+        <div class="stat-sub">per day</div>
+      </div>
+    </div>
+
+    <!-- Clear Malayalam Explanation of Calculator Results -->
+    <div class="result-guide">
+      <div class="callout-title">കാൽക്കുലേറ്റർ റിസൾട്ട് എങ്ങനെ മനസ്സിലാക്കാം? (How to Read Your Results)</div>
+      <div class="ml-exp sm">
+        <strong>1. BMR (Basal Metabolic Rate):</strong> നിങ്ങൾ ദിവസം മുഴുവൻ അനങ്ങാതെ വിശ്രമിച്ചാലും ശരീരം നിലനിർത്താൻ ചെലവഴിക്കുന്ന അടിസ്ഥാന കലോറിയാണിത്.<br>
+        <strong>2. Maintenance TDEE (Total Daily Energy Expenditure):</strong> BMR-നോടൊപ്പം ദിവസേനയുള്ള ആക്റ്റിവിറ്റിയും ചേരുമ്പോൾ ആകെ ചെലവഴിക്കുന്ന കലോറിയാണിത്. <strong>Maintenance</strong> എന്നതുകൊണ്ട് അർത്ഥമാക്കുന്നത് ഈ കലോറി കഴിച്ചാൽ ഭാരം കൂടുകയുമില്ല, കുറയുകയുമില്ല — അതേ ഭാരത്തിൽ നിലനിൽക്കും എന്നാണ്.<br>
+        <strong>3. Goal Target:</strong> നിങ്ങൾ തിരഞ്ഞെടുത്ത ലക്ഷ്യത്തിന് അനുസരിച്ച് ദിവസേന കഴിക്കേണ്ട കലോറി ലക്ഷ്യമാണിത് (Fat Loss ആണെങ്കിൽ TDEE-യിൽ നിന്ന് ഏകദേശം 400–500 കലോറി കുറച്ചുള്ള അളവ്; Muscle Gain ആണെങ്കിൽ ഏകദേശം 250–350 കലോറി കൂട്ടിയുള്ള അളവ്).<br>
+        <strong>4. Protein:</strong> മസിൽ നിലനിർത്താനും വിശപ്പ് കുറയ്ക്കാനും ദിവസേന ആവശ്യമായ പ്രോട്ടീൻ അളവ് (ഗ്രാമിൽ).<br>
+        <strong>5. Carbs &amp; Fats:</strong> ബാക്കി വരുന്ന കലോറിയിൽ ഊർജ്ജത്തിനായി വേണ്ട കാർബോഹൈഡ്രേറ്റും (Carbs), ഹോർമോൺ/ആരോഗ്യത്തിനായി വേണ്ട ഫാറ്റും (Fats) എത്ര ഗ്രാം വേണമെന്ന് ഇത് കാണിക്കുന്നു.
+      </div>
+    </div>
+  </div>
+
+  <h3>Multi-Weight Reference Guide (Moderately Active)</h3>
+  <div class="ml-exp sm">വ്യത്യസ്ത ശരീരഭാരമുള്ളവർക്കുള്ള ഏകദേശ കലോറി കണക്കുകൾ</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Body Weight</th>
+        <th>Maintenance TDEE</th>
+        <th>Fat Loss Target</th>
+        <th>Muscle Gain Target</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>50 kg</strong></td><td>~1,850 – 2,000 kcal</td><td>1,400 – 1,550 kcal</td><td>2,100 – 2,300 kcal</td></tr>
+      <tr><td><strong>60 kg</strong></td><td>~2,100 – 2,300 kcal</td><td>1,650 – 1,800 kcal</td><td>2,350 – 2,600 kcal</td></tr>
+      <tr><td><strong>70 kg</strong></td><td>~2,400 – 2,600 kcal</td><td>1,900 – 2,100 kcal</td><td>2,650 – 2,950 kcal</td></tr>
+      <tr><td><strong>80 kg</strong></td><td>~2,650 – 2,900 kcal</td><td>2,150 – 2,400 kcal</td><td>2,950 – 3,250 kcal</td></tr>
+      <tr><td><strong>90 kg</strong></td><td>~2,900 – 3,150 kcal</td><td>2,400 – 2,650 kcal</td><td>3,200 – 3,500 kcal</td></tr>
+      <tr><td><strong>100+ kg</strong></td><td>~3,150 – 3,500+ kcal</td><td>2,600 – 2,950 kcal</td><td>3,450 – 3,850+ kcal</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CHAPTER 2 -->
+<section class="page">
+  <div class="chap-tag">Chapter 02 • Everyday Tracking</div>
+  <h2>Practical Portion Control, Labels &amp; Kerala Meals</h2>
+  <p>
+    You do not need a digital scale for every meal. Hand portions and standard household utensils give repeatable estimates when used consistently.
+  </p>
+  <div class="ml-exp">
+    എല്ലാ ഭക്ഷണവും ഡിജിറ്റൽ സ്കെയിലിൽ തൂക്കി നോക്കണമെന്നില്ല. കൈവെള്ളയുടെ അളവും വീട്ടിലെ സാധാരണ പാത്രങ്ങളും സ്ഥിരമായി ഉപയോഗിച്ചാൽ കലോറി നിയന്ത്രിക്കാൻ എളുപ്പമാണ്.
+  </div>
+
+  <div class="cartoon-box">
+    <svg viewBox="0 0 760 180" width="100%" height="auto" role="img" aria-label="Hand portion guide for palm protein, fist carbs, and thumb fats">
+      <rect x="12" y="10" width="235" height="160" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2" />
+      <text x="129" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">1 PALM = PROTEIN</text>
+      <rect x="99" y="54" width="60" height="62" rx="12" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" />
+      <text x="129" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">~20–30g protein</text>
+
+      <rect x="262" y="10" width="235" height="160" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+      <text x="380" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">1 FIST = CARBS / VEGGIES</text>
+      <rect x="348" y="56" width="64" height="56" rx="16" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" />
+      <text x="380" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">~15–30g carbs</text>
+
+      <rect x="513" y="10" width="235" height="160" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="2" />
+      <text x="630" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">1 THUMB = FATS / OILS</text>
+      <path d="M617 116 L617 76 Q617 58 632 58 Q645 58 645 72 L645 116 Z" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" />
+      <text x="630" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">~7–12g fat (1 tsp oil ~40 kcal)</text>
+    </svg>
+    <div class="cartoon-caption">
+      <div class="caption-en">Hand-Size Portion Guide</div>
+      <div class="ml-exp sm">കൈവെള്ളയുടെ അളവ് ഉപയോഗിച്ച് ഭക്ഷണം കണക്കാക്കാം</div>
+    </div>
+  </div>
+
+  <h3>Food Labels &amp; Hidden Calories</h3>
+  <div class="callout warm">
+    <div class="callout-title">Watch Hidden Calories &amp; Serving Sizes</div>
+    <div><strong>Oils &amp; Ghee:</strong> 1 tablespoon (15 ml) of oil or ghee adds ~120–135 kcal.</div>
+    <div><strong>Labels:</strong> Always check <em>Serving Size</em> and <em>Servings Per Pack</em> before reading calories.</div>
+    <div class="ml-exp sm">കറികൾ വഴറ്റാനും താളിക്കാനും ഉപയോഗിക്കുന്ന എണ്ണയും നെയ്യും, മധുരമുള്ള പാനീയങ്ങൾ, ബേക്കറി പലഹാരങ്ങൾ എന്നിവ കലോറി പെട്ടെന്ന് കൂട്ടും. പാക്കറ്റിലെ ലേബലിൽ ഒരു സെർവിംഗിന്റെ അളവ് എത്രയാണെന്ന് ആദ്യം നോക്കുക.</div>
+  </div>
+
+  <h3>Everyday Kerala &amp; Indian Food Estimates</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Food Item</th>
+        <th>Typical Serving</th>
+        <th>Approx. Calories</th>
+        <th>Quick Tip</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Cooked Rice (ചോറ്)</strong></td><td>1 medium bowl (~150g)</td><td>~195 – 210 kcal</td><td>Add veggies &amp; protein</td></tr>
+      <tr><td><strong>Kanji (കഞ്ഞി)</strong></td><td>1 large bowl (~300g)</td><td>~160 – 190 kcal</td><td>Pair with green gram or fish</td></tr>
+      <tr><td><strong>Puttu (പുട്ട്)</strong></td><td>1 serving + coconut</td><td>~260 – 320 kcal</td><td>Moderate coconut &amp; curry oil</td></tr>
+      <tr><td><strong>Dosa / Appam</strong></td><td>1 medium piece</td><td>~110 – 145 kcal</td><td>Keep oil light</td></tr>
+      <tr><td><strong>Chapati</strong></td><td>1 medium (~35g flour)</td><td>~85 – 110 kcal</td><td>Watch extra ghee</td></tr>
+      <tr><td><strong>Chicken / Fish Curry</strong></td><td>1 piece (~100g) + gravy</td><td>~180 – 260 kcal</td><td>Skinless/lean cuts help</td></tr>
+      <tr><td><strong>Boiled Egg</strong></td><td>1 large whole egg</td><td>~70 – 75 kcal</td><td>~6g protein</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CHAPTER 3 -->
+<section class="page">
+  <div class="chap-tag">Chapter 03 • Nutrition Blueprints</div>
+  <h2>Macros, Protein Power &amp; Meal Plans</h2>
+  <p>
+    Calories set the direction of weight change, while <strong>protein, carbohydrates, and fats</strong> protect muscle, sustain training energy, and support daily health.
+  </p>
+  <div class="ml-exp">
+    ശരീരഭാരം കൂടണോ കുറയണോ എന്ന് കലോറി തീരുമാനിക്കുമ്പോൾ, മസിൽ നിലനിർത്താനും ഊർജ്ജത്തിനും ആരോഗ്യത്തിനും പ്രോട്ടീൻ, കാർബ്സ്, ഫാറ്റ് എന്നിവ കൃത്യമായ അളവിൽ വേണം.
+  </div>
+
+  <div class="cartoon-box">
+    <svg viewBox="0 0 760 175" width="100%" height="auto" role="img" aria-label="Balanced plate with protein, carbs, and vegetables">
+      <rect x="12" y="10" width="736" height="155" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2" />
+      <circle cx="110" cy="88" r="48" fill="#ffffff" stroke="#1e293b" stroke-width="3" />
+      <path d="M110 40 A48 48 0 0 1 110 136 Z" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.5" />
+      <path d="M110 88 L62 88 A48 48 0 0 1 110 40 Z" fill="#fed7aa" stroke="#1e293b" stroke-width="1.5" />
+      <path d="M110 88 L110 136 A48 48 0 0 1 62 88 Z" fill="#fde68a" stroke="#1e293b" stroke-width="1.5" />
+      <text x="190" y="64" font-size="12" font-weight="800" fill="#0f766e">Protein: 1.6–2.0g per kg body weight (4 kcal/g)</text>
+      <text x="190" y="90" font-size="12" font-weight="800" fill="#b45309">Carbs: Flexible fuel for daily activity &amp; workouts (4 kcal/g)</text>
+      <text x="190" y="116" font-size="12" font-weight="800" fill="#c2410c">Fats: ~20–30% of daily calories for hormones &amp; health (9 kcal/g)</text>
+    </svg>
+    <div class="cartoon-caption">
+      <div class="caption-en">Daily Macro Balance</div>
+      <div class="ml-exp sm">ശരീരഭാരത്തിനനുസരിച്ച് പ്രോട്ടീൻ (1.6–2.0g/kg), ഹെൽത്തി ഫാറ്റ്, ബാക്കി കാർബ്സ് എന്നിങ്ങനെ ക്രമീകരിക്കാം</div>
+    </div>
+  </div>
+
+  <h3>Sample Daily Meal Plans (1,500 – 2,600 kcal)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Calorie Tier</th>
+        <th>Breakfast</th>
+        <th>Lunch</th>
+        <th>Snack &amp; Dinner</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1,500 kcal</strong></td>
+        <td>2 boiled eggs + 2 appams/dosas + sambar</td>
+        <td>1 bowl rice (~150g) + fish/chicken curry + thoran</td>
+        <td><strong>Snack:</strong> 1 fruit or roasted chana<br><strong>Dinner:</strong> 2 chapatis + dal/egg + salad</td>
+      </tr>
+      <tr>
+        <td><strong>1,800 kcal</strong></td>
+        <td>3 eggs + 2 idlis/dosas + chutney/sambar</td>
+        <td>1.25 bowls rice + lean chicken/fish + greens</td>
+        <td><strong>Snack:</strong> Curd + handful of nuts<br><strong>Dinner:</strong> 2–3 chapatis + paneer/chicken/fish + veggies</td>
+      </tr>
+      <tr>
+        <td><strong>2,200 kcal</strong></td>
+        <td>Puttu + kadala curry + 2 boiled eggs</td>
+        <td>1.5–2 bowls rice + fish/chicken + green gram + salad</td>
+        <td><strong>Snack:</strong> Milk/smoothie + 1 fruit + nuts<br><strong>Dinner:</strong> 3 chapatis or kanji + payar + protein</td>
+      </tr>
+      <tr>
+        <td><strong>2,600 kcal</strong></td>
+        <td>3 eggs + 3 dosas/appams + milk + 1 banana</td>
+        <td>2 bowls rice + chicken/fish/beef + dal + veggies</td>
+        <td><strong>Snack:</strong> Oats/toast + curd/peanut butter<br><strong>Dinner:</strong> Rice or 3–4 chapatis + protein curry + veggies</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CHAPTER 4 -->
+<section class="page">
+  <div class="chap-tag">Chapter 04 • Movement &amp; Recovery</div>
+  <h2>Smart Training for Fat Loss &amp; Muscle Building</h2>
+  <p>
+    Combine resistance training (3–4 days/week) with daily walking (NEAT) and optional cardio. Lifting weights tells your body to keep or build muscle while calories guide weight change.
+  </p>
+  <div class="ml-exp">
+    സ്ട്രെങ്ത് ട്രെയിനിംഗും (ആഴ്ചയിൽ 3–4 ദിവസം) ദിവസേനയുള്ള നടത്തവും (Steps) ചേർക്കുമ്പോൾ കൊഴുപ്പ് കുറയുന്നതിനൊപ്പം മസിൽ കരുത്തും നിലനിൽക്കും.
+  </div>
+
+  <div class="cartoon-box">
+    <svg viewBox="0 0 760 170" width="100%" height="auto" role="img" aria-label="Strength training, daily steps, and 7 to 8 hours sleep pillars">
+      <rect x="12" y="10" width="235" height="150" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2" />
+      <text x="129" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">STRENGTH (3–4x / WK)</text>
+      <text x="129" y="76" text-anchor="middle" font-size="11.5" fill="#1e293b">Squats, Pushups, Rows,</text>
+      <text x="129" y="96" text-anchor="middle" font-size="11.5" fill="#1e293b">Hinges &amp; Overhead Press</text>
+      <text x="129" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Progressive overload</text>
+
+      <rect x="262" y="10" width="235" height="150" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+      <text x="380" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">DAILY STEPS (NEAT)</text>
+      <text x="380" y="76" text-anchor="middle" font-size="11.5" fill="#1e293b">Target 7,000–10,000 steps</text>
+      <text x="380" y="96" text-anchor="middle" font-size="11.5" fill="#1e293b">Post-meal walks &amp; errands</text>
+      <text x="380" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Steady daily burn</text>
+
+      <rect x="513" y="10" width="235" height="150" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="2" />
+      <text x="630" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">SLEEP &amp; RECOVERY</text>
+      <text x="630" y="76" text-anchor="middle" font-size="11.5" fill="#1e293b">7–8 hours quality sleep</text>
+      <text x="630" y="96" text-anchor="middle" font-size="11.5" fill="#1e293b">Adequate water &amp; rest days</text>
+      <text x="630" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">Controls hunger &amp; recovery</text>
+    </svg>
+    <div class="cartoon-caption">
+      <div class="caption-en">Three Pillars of Sustainable Training</div>
+      <div class="ml-exp sm">വർക്കൗട്ട്, ദിവസേനയുള്ള നടത്തം, 7–8 മണിക്കൂർ ഉറക്കം എന്നിവയാണ് പ്രധാനം</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Simple Weekly Split (Home or Gym)</div>
+    <div><strong>Day 1:</strong> Full-Body A (Squat/Goblet Squat, Push-ups/Chest Press, Row, Plank)</div>
+    <div><strong>Day 2:</strong> Brisk Walk / Light Cardio + Mobility</div>
+    <div><strong>Day 3:</strong> Full-Body B (Hinge/RDL, Overhead Press, Pulldown/Row, Core)</div>
+    <div><strong>Day 4–7:</strong> Repeat strength cycle with 1–2 rest/active-walk days.</div>
+    <div class="ml-exp sm">തുടക്കക്കാർക്ക് ആഴ്ചയിൽ 3 ദിവസം Full-Body വർക്കൗട്ടും ബാക്കിയുള്ള ദിവസങ്ങളിൽ നടത്തവും മതി. ഓരോ ആഴ്ചയും ചെറിയ തോതിൽ Reps അല്ലെങ്കിൽ Weight കൂട്ടാൻ ശ്രമിക്കുക (Progressive Overload).</div>
+  </div>
+</section>
+
+<!-- CHAPTER 5 -->
+<section class="page">
+  <div class="chap-tag">Chapter 05 • Long-Term Success</div>
+  <h2>Breaking Plateaus, Social Events &amp; 30-Day Plan</h2>
+  <p>
+    Weight stalls happen for normal reasons: water shifts, uncounted cooking oils or snacks, or gradual metabolic adaptation as body weight drops.
+  </p>
+  <div class="ml-exp">
+    വെയ്റ്റ് കുറയുന്നത് താൽക്കാലികമായി നിൽക്കുമ്പോൾ പരിഭ്രാന്തരാകേണ്ടതില്ല. ഭക്ഷണത്തിലെ ചെറിയ കലോറി വർദ്ധനവോ, വെള്ളത്തിന്റെ മാറ്റമോ, ശരീരഭാരം കുറഞ്ഞതുകൊണ്ടുള്ള സ്വാഭാവിക മാറ്റമോ ആകാം കാരണം.
+  </div>
+
+  <h3>When Progress Stalls (Safe Adjustments)</h3>
+  <ul class="checklist">
+    <li><strong>Check tracking honesty for 1–2 weeks:</strong> Measure oils, sauces, snacks, and drinks carefully before cutting more food. <span class="ml-exp sm">(കലോറി കുറയ്ക്കുന്നതിന് മുൻപ് എണ്ണ, പലഹാരങ്ങൾ, പാനീയങ്ങൾ എന്നിവ കൃത്യമായി കണക്കാക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക.)</span></li>
+    <li><strong>Adjust calories gradually:</strong> If weight has not moved for 3+ weeks, trim 100–150 kcal/day (for fat loss) or add 150–200 kcal/day (for muscle gain). <span class="ml-exp sm">(3 ആഴ്ചയിലധികം മാറ്റമില്ലെങ്കിൽ 100–150 കലോറി മാത്രം കുറയ്ക്കുകയോ കൂട്ടുകയോ ചെയ്യുക.)</span></li>
+    <li><strong>Social meals &amp; festivals:</strong> Enjoy the event mindfully, prioritize protein and vegetables, and return to your normal routine the very next meal. <span class="ml-exp sm">(വിരുന്നുകളിലും ആഘോഷങ്ങളിലും അമിതമായി വിഷമിക്കാതെ, അടുത്ത നേരം മുതൽ സാധാരണ ഭക്ഷണക്രമത്തിലേക്ക് മടങ്ങുക.)</span></li>
+  </ul>
+
+  <div class="callout">
+    <div class="callout-title">30-Day Action Kickstart Checklist</div>
+    <div><strong>Days 1–7:</strong> Calculate your BMR/TDEE, set your daily calorie &amp; protein target, and use hand/bowl portions.</div>
+    <div><strong>Days 8–15:</strong> Hit 3 strength sessions and a consistent daily step target; cut liquid sugar calories.</div>
+    <div><strong>Days 16–30:</strong> Review weekly average weight, refine portions where needed, and protect 7–8 hours of sleep.</div>
+    <div class="ml-exp sm">ആദ്യ 30 ദിവസം ഈ ലളിതമായ ഘട്ടങ്ങൾ തുടർച്ചയായി ചെയ്താൽ ഭക്ഷണത്തിലും ശരീരത്തിലും നല്ല മാറ്റം കാണാൻ സാധിക്കും.</div>
+  </div>
+</section>
+
+<script>
+function calculateTargets() {
+  const gender = document.getElementById('gender').value;
+  const age = parseFloat(document.getElementById('age').value) || 24;
+  const weight = parseFloat(document.getElementById('weight').value) || 70;
+  const height = parseFloat(document.getElementById('height').value) || 170;
+  const activity = parseFloat(document.getElementById('activity').value) || 1.55;
+  const goal = document.getElementById('goal').value;
+
+  let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+  bmr += (gender === 'male') ? 5 : -161;
+
+  const tdee = bmr * activity;
+  let target = tdee;
+  if (goal === 'loss') target = Math.max(1200, tdee - 450);
+  if (goal === 'gain') target = tdee + 300;
+
+  const protein = Math.round(weight * (goal === 'loss' ? 1.8 : 1.7));
+  const fats = Math.round((target * 0.25) / 9);
+  const carbs = Math.max(50, Math.round((target - (protein * 4) - (fats * 9)) / 4));
+
+  document.getElementById('resBmr').textContent = Math.round(bmr).toLocaleString();
+  document.getElementById('resTdee').textContent = Math.round(tdee).toLocaleString();
+  document.getElementById('resTarget').textContent = Math.round(target).toLocaleString();
+  document.getElementById('resProtein').textContent = protein + 'g';
+  document.getElementById('resMacros').textContent = carbs + 'g / ' + fats + 'g';
+}
+</script>
+</body>
+</html>
